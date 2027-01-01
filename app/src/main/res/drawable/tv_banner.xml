@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android TV Leanback Banner (320x180dp, 16:9 ratio) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Dark Cyberpunk Background Gradient -->
+    <path android:pathData="M0,0h320v180h-320z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="320"
+                android:endY="180"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item
+                    android:color="#0C1316"
+                    android:offset="0" />
+                <item
+                    android:color="#12242E"
+                    android:offset="0.55" />
+                <item
+                    android:color="#0B1820"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle Cyber Grid Lines -->
+    <path
+        android:pathData="M0,45 H320 M0,90 H320 M0,135 H320 M64,0 V180 M128,0 V180 M192,0 V180 M256,0 V180"
+        android:strokeAlpha="0.08"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="1" />
+
+    <!-- Soft Cyan Ambient Glow Circle behind Mascot -->
+    <path
+        android:fillAlpha="0.16"
+        android:fillColor="#38BDF8"
+        android:pathData="M86,90 m-54,0 a54,54 0 1,0 108,0 a54,54 0 1,0 -108,0" />
+    <path
+        android:fillColor="#141F26"
+        android:pathData="M86,90 m-42,0 a42,42 0 1,0 84,0 a42,42 0 1,0 -84,0"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="2" />
+
+    <!-- Beaver Mascot scaled into circle -->
+    <group
+        android:scaleX="0.95"
+        android:scaleY="0.95"
+        android:translateX="55"
+        android:translateY="60">
+        <group
+            android:pivotX="14"
+            android:pivotY="40"
+            android:rotation="-15">
+            <path
+                android:fillColor="#4A2810"
+                android:pathData="M 1,40 a 13,7 0 1,1 26,0 a 13,7 0 1,1 -26,0" />
+        </group>
+        <path
+            android:fillColor="#8B5A2B"
+            android:pathData="M 16,38 a 20,16 0 1,1 40,0 a 20,16 0 1,1 -40,0" />
+        <path
+            android:fillColor="#A67242"
+            android:pathData="M 24,40 a 14,10 0 1,1 28,0 a 14,10 0 1,1 -28,0" />
+        <path
+            android:fillColor="#8B5A2B"
+            android:pathData="M 31,24 a 13,13 0 1,1 26,0 a 13,13 0 1,1 -26,0" />
+        <path
+            android:fillColor="#4A2810"
+            android:pathData="M 36.5,13 a 4.5,4.5 0 1,1 9,0 a 4.5,4.5 0 1,1 -9,0" />
+        <path
+            android:fillColor="#D4A373"
+            android:pathData="M 43.5,26 a 6.5,5 0 1,1 13,0 a 6.5,5 0 1,1 -13,0" />
+        <path
+            android:fillColor="#1F140E"
+            android:pathData="M 49,23.5 a 3,2 0 1,1 6,0 a 3,2 0 1,1 -6,0" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M 49,30 h 2.6 v 4 h -2.6 Z M 52.2,30 h 2.6 v 4 h -2.6 Z" />
+        <path
+            android:fillColor="#1A1A1A"
+            android:pathData="M 43.8,20.5 a 2.2,2.2 0 1,1 4.4,0 a 2.2,2.2 0 1,1 -4.4,0" />
+        <path
+            android:fillColor="#38BDF8"
+            android:pathData="M 46.0,19.7 a 0.8,0.8 0 1,1 1.6,0 a 0.8,0.8 0 1,1 -1.6,0" />
+    </group>
+
+    <!-- Stylized Brand Wordmark Bars & Shield Accent on Right -->
+    <!-- Stylized "B" / Shield Emblem -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M150,58 h118 a6,6 0 0,1 6,6 v10 a6,6 0 0,1 -6,6 h-118 a6,6 0 0,1 -6,-6 v-10 a6,6 0 0,1 6,-6 Z" />
+    <path
+        android:fillColor="#0C1316"
+        android:pathData="M158,64 h14 v10 h-14 Z M178,64 h24 v3 h-24 Z M178,71 h16 v3 h-16 Z M208,64 h20 v10 h-20 Z M234,64 h26 v3 h-26 Z M234,71 h18 v3 h-18 Z" />
+
+    <!-- VPN TV Pill -->
+    <path
+        android:fillColor="#15262C"
+        android:pathData="M150,92 h66 a8,8 0 0,1 8,8 v14 a8,8 0 0,1 -8,8 h-66 a8,8 0 0,1 -8,-8 v-14 a8,8 0 0,1 8,-8 Z"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="1.5" />
+    <!-- Minimal "VPN" glyph strokes -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M158,99 L164,115 L170,99 M177,115 V99 H185 A4,4 0 0,1 185,107 H177 M194,115 V99 L206,115 V99"
+        android:strokeColor="#38BDF8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.5" />
+
+    <!-- "TV" Emerald Pill -->
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M232,92 h36 a8,8 0 0,1 8,8 v14 a8,8 0 0,1 -8,8 h-36 a8,8 0 0,1 -8,-8 v-14 a8,8 0 0,1 8,-8 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M235,100 H247 M241,100 V114 M251,100 L257,114 L263,100"
+        android:strokeColor="#0C1316"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.8" />
+
+    <!-- Bottom Neon Accent Line -->
+    <path android:pathData="M0,174 h320 v6 h-320 z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="320"
+                android:endY="174"
+                android:startX="0"
+                android:startY="174"
+                android:type="linear">
+                <item
+                    android:color="#F59E0B"
+                    android:offset="0" />
+                <item
+                    android:color="#38BDF8"
+                    android:offset="0.5" />
+                <item
+                    android:color="#10B981"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+</vector>
