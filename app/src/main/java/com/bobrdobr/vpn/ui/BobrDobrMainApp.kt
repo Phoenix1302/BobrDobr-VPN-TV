@@ -363,10 +363,17 @@ private fun TvNavigationRail(
                     )
                     Text(
                         text = "VPN",
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = NeonCyan,
-                        letterSpacing = 1.2.sp
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Black,
+                            color = Color(0xFFFFA000),
+                            letterSpacing = 1.sp,
+                            shadow = Shadow(
+                                color = Color(0xFFB45309),
+                                offset = Offset(0f, 1.5f),
+                                blurRadius = 1f
+                            )
+                        )
                     )
                 }
             }
@@ -485,17 +492,17 @@ private fun TvNavItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(bgColor)
+            .border(1.dp, borderColor, RoundedCornerShape(12.dp))
             .tvFocusable(
                 focusColor = NeonCyan,
                 shape = RoundedCornerShape(12.dp),
                 cornerRadius = 12.dp,
-                focusedScale = 1.025f,
+                borderWidth = 2.dp,
                 onFocusChange = { isFocused = it },
                 onClick = onClick
             )
-            .clip(RoundedCornerShape(12.dp))
-            .background(bgColor)
-            .border(1.dp, borderColor, RoundedCornerShape(12.dp))
             .padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

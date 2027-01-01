@@ -3,8 +3,6 @@ package com.bobrdobr.vpn.ui.tv
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -20,15 +18,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.scale
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.bobrdobr.vpn.ui.theme.NeonCyan
@@ -47,8 +40,8 @@ object TvDefaults {
 /**
  * Clean Android TV focus modifier for cards, nav items, tabs, and rows.
  *
- * IMPORTANT: Draws a crisp outer focus ring via [drawBehind] expanded outside the element bounds
- * so it NEVER paints an opaque glow over backgrounds, text, or icons!
+ * Strictly confined inside the element's own bounds (no scaling overflow, no outer halo bleed,
+ * no filled wash over text or icons). Uses a crisp border and optional subtle tint.
  */
 fun Modifier.tvFocusable(
     enabled: Boolean = true,
@@ -56,7 +49,7 @@ fun Modifier.tvFocusable(
     shape: Shape = RoundedCornerShape(14.dp),
     borderWidth: Dp = 2.dp,
     cornerRadius: Dp = 14.dp,
-    focusedScale: Float = 1.025f,
+    focusedScale: Float = 1.0f,
     glowRadius: Dp = 0.dp,
     glowAlpha: Float = 0f,
     focusedOverlayColor: Color = Color.Transparent,
@@ -64,15 +57,10 @@ fun Modifier.tvFocusable(
     onClick: (() -> Unit)? = null
 ): Modifier = composed {
     var isFocused by remember { mutableStateOf(false) }
-    val scale by animateFloatAsState(
-        targetValue = if (isFocused && enabled) focusedScale else 1f,
-        animationSpec = spring(dampingRatio = 0.75f, stiffness = 520f),
-        label = "tv_focus_scale"
-    )
     val interactionSource = remember { MutableInteractionSource() }
 
     this
-        .scale(scale)
+        .clip(shape)
         .onFocusChanged { state ->
             val focusedNow = state.isFocused || state.hasFocus
             if (focusedNow != isFocused) {
@@ -80,30 +68,16 @@ fun Modifier.tvFocusable(
                 onFocusChange?.invoke(focusedNow)
             }
         }
-        .drawBehind {
-            if (isFocused && enabled) {
-                val expand = 3.dp.toPx()
-                val cr = cornerRadius.toPx() + expand
-                // Subtle outer halo (very light, never harsh)
-                drawRoundRect(
-                    color = focusColor.copy(alpha = 0.16f),
-                    topLeft = Offset(-expand - 3.dp.toPx(), -expand - 3.dp.toPx()),
-                    size = Size(size.width + (expand + 3.dp.toPx()) * 2, size.height + (expand + 3.dp.toPx()) * 2),
-                    cornerRadius = CornerRadius(cr + 3.dp.toPx(), cr + 3.dp.toPx())
-                )
-                // Crisp outer focus stroke
-                drawRoundRect(
-                    color = focusColor,
-                    topLeft = Offset(-expand, -expand),
-                    size = Size(size.width + expand * 2, size.height + expand * 2),
-                    cornerRadius = CornerRadius(cr, cr),
-                    style = Stroke(width = borderWidth.toPx())
-                )
-            }
-        }
         .then(
             if (isFocused && enabled && focusedOverlayColor != Color.Transparent) {
                 Modifier.background(focusedOverlayColor, shape)
+            } else {
+                Modifier
+            }
+        )
+        .then(
+            if (isFocused && enabled) {
+                Modifier.border(borderWidth, focusColor, shape)
             } else {
                 Modifier
             }
@@ -123,46 +97,26 @@ fun Modifier.tvFocusable(
 }
 
 /**
- * Clean outer D-pad focus ring for Material Buttons / OutlinedButtons / TextButtons.
- * Leaves the button fill and label completely untouched and high-contrast.
+ * Crisp D-pad focus border for Material Buttons / OutlinedButtons / TextButtons.
+ * Strictly follows the button's exact shape with zero overflow and high contrast (white ring).
  */
 fun Modifier.tvButtonFocus(
     focusColor: Color = NeonCyan,
     shape: Shape = RoundedCornerShape(12.dp),
     cornerRadius: Dp = 12.dp,
-    focusedScale: Float = 1.04f
+    focusedScale: Float = 1.0f
 ): Modifier = composed {
     var isFocused by remember { mutableStateOf(false) }
-    val scale by animateFloatAsState(
-        targetValue = if (isFocused) focusedScale else 1f,
-        animationSpec = spring(dampingRatio = 0.75f, stiffness = 520f),
-        label = "tv_btn_scale"
-    )
 
     this
-        .scale(scale)
         .onFocusChanged { isFocused = it.isFocused || it.hasFocus }
-        .drawBehind {
+        .then(
             if (isFocused) {
-                val gap = 3.5.dp.toPx()
-                val cr = cornerRadius.toPx() + gap
-                // Soft outer aura
-                drawRoundRect(
-                    color = focusColor.copy(alpha = 0.18f),
-                    topLeft = Offset(-gap - 3.dp.toPx(), -gap - 3.dp.toPx()),
-                    size = Size(size.width + (gap + 3.dp.toPx()) * 2, size.height + (gap + 3.dp.toPx()) * 2),
-                    cornerRadius = CornerRadius(cr + 3.dp.toPx(), cr + 3.dp.toPx())
-                )
-                // Crisp outer ring
-                drawRoundRect(
-                    color = focusColor,
-                    topLeft = Offset(-gap, -gap),
-                    size = Size(size.width + gap * 2, size.height + gap * 2),
-                    cornerRadius = CornerRadius(cr, cr),
-                    style = Stroke(width = 2.dp.toPx())
-                )
+                Modifier.border(width = 2.5.dp, color = Color.White, shape = shape)
+            } else {
+                Modifier
             }
-        }
+        )
 }
 
 /**

@@ -425,11 +425,10 @@ private fun SettingsToggleItem(
             .tvFocusable(
                 focusColor = iconColor,
                 shape = RoundedCornerShape(12.dp),
-                cornerRadius = 12.dp,
-                focusedScale = 1.012f,
+                borderWidth = 2.dp,
+                focusedOverlayColor = iconColor.copy(alpha = 0.08f),
                 onClick = { onCheckedChange(!checked) }
             )
-            .clip(RoundedCornerShape(12.dp))
             .padding(horizontal = 16.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
@@ -479,11 +478,10 @@ private fun SettingsActionItem(
             .tvFocusable(
                 focusColor = iconColor,
                 shape = RoundedCornerShape(12.dp),
-                cornerRadius = 12.dp,
-                focusedScale = 1.012f,
+                borderWidth = 2.dp,
+                focusedOverlayColor = iconColor.copy(alpha = 0.08f),
                 onClick = onClick
             )
-            .clip(RoundedCornerShape(12.dp))
             .padding(horizontal = 16.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
@@ -536,11 +534,10 @@ private fun SettingsUpdateItem(
                 enabled = !isChecking,
                 focusColor = accent,
                 shape = RoundedCornerShape(12.dp),
-                cornerRadius = 12.dp,
-                focusedScale = 1.012f,
+                borderWidth = 2.dp,
+                focusedOverlayColor = accent.copy(alpha = 0.08f),
                 onClick = onClick
             )
-            .clip(RoundedCornerShape(12.dp))
             .padding(horizontal = 16.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
@@ -701,7 +698,8 @@ private fun WsBypassModeSetting(viewModel: MainViewModel) {
                 if (!isTunnelActive && networkEnvState != NetworkEnvState.CHECKING) {
                     TextButton(
                         onClick = { viewModel.recheckNetworkEnvironment(context) },
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                        shape = RoundedCornerShape(6.dp),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 2.dp),
                         modifier = Modifier.tvButtonFocus(NeonCyan, RoundedCornerShape(6.dp), 6.dp)
                     ) {
                         Text("Проверить", color = NeonCyan, fontSize = 12.sp, fontWeight = FontWeight.Bold)
