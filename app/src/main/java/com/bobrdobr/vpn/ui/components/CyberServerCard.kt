@@ -111,16 +111,16 @@ fun CyberServerCard(
                     )
                 } else Modifier
             )
-            .clip(RoundedCornerShape(20.dp))
-            .background(if (isConnected) BackgroundCardActive else BackgroundCard)
-            .border(1.dp, animatedBorderColor, RoundedCornerShape(20.dp))
             .tvFocusable(
                 focusColor = if (isConnected) NeonEmerald else NeonCyan,
                 shape = RoundedCornerShape(20.dp),
                 cornerRadius = 20.dp,
-                focusedScale = 1.025f,
+                focusedScale = 1.02f,
                 onClick = onClick
             )
+            .clip(RoundedCornerShape(20.dp))
+            .background(if (isConnected) BackgroundCardActive else BackgroundCard)
+            .border(1.dp, animatedBorderColor, RoundedCornerShape(20.dp))
             .padding(18.dp)
     ) {
         Row(

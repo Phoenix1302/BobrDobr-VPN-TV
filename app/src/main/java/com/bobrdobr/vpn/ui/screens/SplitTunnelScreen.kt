@@ -154,16 +154,16 @@ fun SplitTunnelScreen(
                 Box(
                     modifier = Modifier
                         .size(44.dp)
-                        .clip(CircleShape)
-                        .background(BackgroundCard)
-                        .border(1.dp, CardBorder, CircleShape)
                         .tvFocusable(
                             focusColor = NeonCyan,
                             shape = CircleShape,
                             cornerRadius = 22.dp,
-                            focusedScale = 1.08f,
+                            focusedScale = 1.06f,
                             onClick = onBack
-                        ),
+                        )
+                        .clip(CircleShape)
+                        .background(BackgroundCard)
+                        .border(1.dp, CardBorder, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад", tint = TextPrimary)
@@ -178,9 +178,6 @@ fun SplitTunnelScreen(
             // Master Switch Pill
             Row(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(BackgroundCard)
-                    .border(1.dp, if (isEnabled) NeonEmerald.copy(alpha = 0.6f) else CardBorder, RoundedCornerShape(12.dp))
                     .tvFocusable(
                         focusColor = NeonEmerald,
                         shape = RoundedCornerShape(12.dp),
@@ -193,6 +190,9 @@ fun SplitTunnelScreen(
                             }
                         }
                     )
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(BackgroundCard)
+                    .border(1.dp, if (isEnabled) NeonEmerald.copy(alpha = 0.6f) else CardBorder, RoundedCornerShape(12.dp))
                     .padding(horizontal = 14.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -268,14 +268,18 @@ fun SplitTunnelScreen(
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(if (selected) NeonCyan.copy(alpha = 0.2f) else Color.Transparent)
                             .tvFocusable(
                                 focusColor = NeonCyan,
                                 shape = RoundedCornerShape(8.dp),
                                 cornerRadius = 8.dp,
                                 focusedScale = 1.02f,
                                 onClick = { selectedFilterTab = idx }
+                            )
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(if (selected) NeonCyan.copy(alpha = 0.24f) else Color.Transparent)
+                            .then(
+                                if (selected) Modifier.border(1.dp, NeonCyan.copy(alpha = 0.8f), RoundedCornerShape(8.dp))
+                                else Modifier
                             )
                             .padding(vertical = 8.dp),
                         contentAlignment = Alignment.Center
@@ -401,9 +405,6 @@ private fun ModeChip(
 ) {
     Column(
         modifier = Modifier
-            .clip(RoundedCornerShape(10.dp))
-            .background(if (isSelected) activeColor.copy(alpha = 0.14f) else BackgroundCard)
-            .border(1.dp, if (isSelected) activeColor else CardBorder, RoundedCornerShape(10.dp))
             .tvFocusable(
                 focusColor = activeColor,
                 shape = RoundedCornerShape(10.dp),
@@ -411,6 +412,9 @@ private fun ModeChip(
                 focusedScale = 1.03f,
                 onClick = onClick
             )
+            .clip(RoundedCornerShape(10.dp))
+            .background(if (isSelected) activeColor.copy(alpha = 0.14f) else BackgroundCard)
+            .border(1.dp, if (isSelected) activeColor else CardBorder, RoundedCornerShape(10.dp))
             .padding(horizontal = 12.dp, vertical = 7.dp)
     ) {
         Text(title, color = if (isSelected) activeColor else TextPrimary, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
@@ -427,19 +431,19 @@ private fun AppItemRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(if (isSelected) BackgroundCardActive else BackgroundCard)
-            .border(
-                1.dp,
-                if (isSelected) NeonEmerald.copy(alpha = 0.5f) else CardBorder.copy(alpha = 0.5f),
-                RoundedCornerShape(12.dp)
-            )
             .tvFocusable(
                 focusColor = if (isSelected) NeonEmerald else NeonCyan,
                 shape = RoundedCornerShape(12.dp),
                 cornerRadius = 12.dp,
                 focusedScale = 1.02f,
                 onClick = onToggle
+            )
+            .clip(RoundedCornerShape(12.dp))
+            .background(if (isSelected) BackgroundCardActive else BackgroundCard)
+            .border(
+                1.dp,
+                if (isSelected) NeonEmerald.copy(alpha = 0.5f) else CardBorder.copy(alpha = 0.5f),
+                RoundedCornerShape(12.dp)
             )
             .padding(horizontal = 12.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically

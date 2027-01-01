@@ -282,7 +282,7 @@ fun SettingsScreen(
                 SettingsCard {
                     SettingsActionItem(
                         icon = Icons.Default.Info,
-                        title = "БобрДобр VPN TV",
+                        title = "БобрДобр VPN",
                         description = "v${BuildConfig.VERSION_NAME} (сборка ${BuildConfig.VERSION_CODE}) • Диагностика",
                         iconColor = NeonCyan,
                         badge = "v${BuildConfig.VERSION_NAME.removeSuffix("-prerelease")}",
@@ -422,15 +422,14 @@ private fun SettingsToggleItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
             .tvFocusable(
                 focusColor = iconColor,
                 shape = RoundedCornerShape(12.dp),
                 cornerRadius = 12.dp,
                 focusedScale = 1.012f,
-                glowRadius = 6.dp,
                 onClick = { onCheckedChange(!checked) }
             )
+            .clip(RoundedCornerShape(12.dp))
             .padding(horizontal = 16.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
@@ -477,15 +476,14 @@ private fun SettingsActionItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
             .tvFocusable(
                 focusColor = iconColor,
                 shape = RoundedCornerShape(12.dp),
                 cornerRadius = 12.dp,
                 focusedScale = 1.012f,
-                glowRadius = 6.dp,
                 onClick = onClick
             )
+            .clip(RoundedCornerShape(12.dp))
             .padding(horizontal = 16.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
@@ -534,16 +532,15 @@ private fun SettingsUpdateItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
             .tvFocusable(
                 enabled = !isChecking,
                 focusColor = accent,
                 shape = RoundedCornerShape(12.dp),
                 cornerRadius = 12.dp,
                 focusedScale = 1.012f,
-                glowRadius = 6.dp,
                 onClick = onClick
             )
+            .clip(RoundedCornerShape(12.dp))
             .padding(horizontal = 16.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
@@ -651,18 +648,17 @@ private fun WsBypassModeSetting(viewModel: MainViewModel) {
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(if (selected) accent.copy(alpha = 0.22f) else Color.Transparent)
-                        .then(if (selected) Modifier.border(1.dp, accent.copy(alpha = 0.7f), RoundedCornerShape(8.dp)) else Modifier)
                         .tvFocusable(
                             enabled = enabled,
                             focusColor = accent,
                             shape = RoundedCornerShape(8.dp),
                             cornerRadius = 8.dp,
                             focusedScale = 1.03f,
-                            glowRadius = 6.dp,
                             onClick = { if (!selected) viewModel.setBypassMode(mode, context) }
                         )
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(if (selected) accent.copy(alpha = 0.24f) else Color.Transparent)
+                        .then(if (selected) Modifier.border(1.dp, accent.copy(alpha = 0.8f), RoundedCornerShape(8.dp)) else Modifier)
                         .selectable(
                             selected = selected,
                             enabled = enabled,
@@ -827,8 +823,6 @@ private fun DnsSelectionDialog(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(if (isSelected) NeonCyan.copy(alpha = 0.12f) else Color.Transparent)
                             .tvFocusable(
                                 focusColor = NeonCyan,
                                 shape = RoundedCornerShape(10.dp),
@@ -836,6 +830,8 @@ private fun DnsSelectionDialog(
                                 focusedScale = 1.02f,
                                 onClick = { onSelect(option) }
                             )
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (isSelected) NeonCyan.copy(alpha = 0.14f) else Color.Transparent)
                             .padding(vertical = 8.dp, horizontal = 10.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {

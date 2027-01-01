@@ -158,78 +158,87 @@ fun ServerListScreen(
             .fillMaxSize()
             .background(BackgroundMain)
     ) {
-        // Header Row
+        // Header Row (balanced weights so subtitle NEVER collides with right buttons!)
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.weight(1f)
+            ) {
                 Box(
                     modifier = Modifier
                         .size(44.dp)
-                        .clip(CircleShape)
-                        .background(BackgroundCard)
-                        .border(1.dp, CardBorder, CircleShape)
                         .tvFocusable(
                             focusColor = NeonCyan,
                             shape = CircleShape,
                             cornerRadius = 22.dp,
-                            focusedScale = 1.08f,
+                            focusedScale = 1.06f,
                             onClick = onBack
-                        ),
+                        )
+                        .clip(CircleShape)
+                        .background(BackgroundCard)
+                        .border(1.dp, CardBorder, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад", tint = TextPrimary)
                 }
                 Spacer(modifier = Modifier.width(14.dp))
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "Шлюзы плотины",
                         style = MaterialTheme.typography.titleLarge.copy(
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary,
                             fontSize = 22.sp
-                        )
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "Выберите шлюз или передайте конфигурацию с телефона по QR",
+                        text = "Выберите шлюз или добавьте по QR / вручную",
                         style = MaterialTheme.typography.bodySmall.copy(
                             color = TextSecondary,
                             fontSize = 13.sp
-                        )
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
             }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Button(
                     onClick = { showQrImportDialog = true },
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = NeonCyan, contentColor = BackgroundMain),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
                     modifier = Modifier.height(44.dp).tvButtonFocus(NeonCyan)
                 ) {
                     Icon(Icons.Default.QrCode2, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text("Импорт по QR", fontWeight = FontWeight.Bold, fontSize = 13.5.sp)
+                    Spacer(modifier = Modifier.width(7.dp))
+                    Text("Импорт по QR", fontWeight = FontWeight.Bold, fontSize = 13.5.sp, maxLines = 1, softWrap = false)
                 }
                 OutlinedButton(
                     onClick = { showAddServerDialog = true },
                     shape = RoundedCornerShape(12.dp),
                     border = tvOutlinedBorder(NeonAmber),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = NeonAmber),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 0.dp),
                     modifier = Modifier.height(44.dp).tvButtonFocus(NeonAmber)
                 ) {
                     Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Вручную", fontWeight = FontWeight.Bold, fontSize = 13.5.sp)
+                    Text("Вручную", fontWeight = FontWeight.Bold, fontSize = 13.5.sp, maxLines = 1, softWrap = false)
                 }
             }
         }
 
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(16.dp))
 
-        // Filter & Search row side by side (16:9 efficient)
+        // Filter & Search row side by side (matched 48dp height)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -238,23 +247,20 @@ fun ServerListScreen(
             Row(
                 modifier = Modifier
                     .weight(1f)
+                    .height(50.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .background(BackgroundCard)
                     .border(1.dp, CardBorder, RoundedCornerShape(12.dp))
                     .padding(4.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 filterTabs.forEachIndexed { index, title ->
                     val isSelected = selectedFilterIndex == index
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(if (isSelected) NeonCyan.copy(alpha = 0.2f) else Color.Transparent)
-                            .then(
-                                if (isSelected) Modifier.border(1.dp, NeonCyan.copy(alpha = 0.5f), RoundedCornerShape(8.dp))
-                                else Modifier
-                            )
+                            .height(40.dp)
                             .tvFocusable(
                                 focusColor = NeonCyan,
                                 shape = RoundedCornerShape(8.dp),
@@ -262,15 +268,21 @@ fun ServerListScreen(
                                 focusedScale = 1.02f,
                                 onClick = { selectedFilterIndex = index }
                             )
-                            .padding(vertical = 10.dp),
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(if (isSelected) NeonCyan.copy(alpha = 0.24f) else Color.Transparent)
+                            .then(
+                                if (isSelected) Modifier.border(1.dp, NeonCyan.copy(alpha = 0.8f), RoundedCornerShape(8.dp))
+                                else Modifier
+                            ),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
                             text = title,
                             maxLines = 1,
+                            softWrap = false,
                             color = if (isSelected) NeonCyan else TextSecondary,
                             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                            fontSize = 13.sp
+                            fontSize = 13.5.sp
                         )
                     }
                 }
@@ -279,12 +291,12 @@ fun ServerListScreen(
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
-                placeholder = { Text("Поиск по имени или IP…", color = TextMuted, fontSize = 13.sp) },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary) },
+                placeholder = { Text("Поиск по имени или IP…", color = TextMuted, fontSize = 13.sp, maxLines = 1) },
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(19.dp)) },
                 singleLine = true,
                 colors = outlinedColors(),
                 shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.weight(0.85f)
+                modifier = Modifier.weight(0.85f).heightIn(min = 50.dp)
             )
         }
 
@@ -403,7 +415,7 @@ private fun EmptyServersState(
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.fillMaxWidth(0.7f)
+            modifier = Modifier.fillMaxWidth(0.92f)
         ) {
             Box(
                 modifier = Modifier
@@ -425,37 +437,40 @@ private fun EmptyServersState(
                 textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(22.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 Button(
                     onClick = onQrImportClick,
+                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 0.dp),
                     modifier = Modifier.height(48.dp).tvButtonFocus(NeonCyan),
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = NeonCyan, contentColor = BackgroundMain)
                 ) {
                     Icon(Icons.Default.QrCode2, null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text("Импорт по QR", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                    Spacer(modifier = Modifier.width(7.dp))
+                    Text("Импорт по QR", fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, softWrap = false)
                 }
                 Button(
                     onClick = onAddSubscriptionClick,
+                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 0.dp),
                     modifier = Modifier.height(48.dp).tvButtonFocus(NeonPurple),
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = NeonPurple, contentColor = BackgroundMain)
                 ) {
                     Icon(Icons.Default.Link, null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text("Подписка", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                    Spacer(modifier = Modifier.width(7.dp))
+                    Text("Подписка", fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, softWrap = false)
                 }
                 OutlinedButton(
                     onClick = onAddServerClick,
+                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 0.dp),
                     modifier = Modifier.height(48.dp).tvButtonFocus(NeonAmber),
                     shape = RoundedCornerShape(12.dp),
                     border = tvOutlinedBorder(NeonAmber),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = NeonAmber)
                 ) {
                     Icon(Icons.Default.Add, null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text("Вручную", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                    Spacer(modifier = Modifier.width(7.dp))
+                    Text("Вручную", fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, softWrap = false)
                 }
             }
         }
@@ -534,7 +549,6 @@ private fun TvServerCard(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(10.dp))
                         .tvFocusable(
                             enabled = isEnabled,
                             focusColor = protocolBaseColor,
@@ -543,6 +557,7 @@ private fun TvServerCard(
                             focusedScale = 1.02f,
                             onClick = onSelectClick
                         )
+                        .clip(RoundedCornerShape(10.dp))
                         .padding(4.dp)
                 ) {
                     val (protocolIcon, protocolColor) = when (server.protocol) {
@@ -654,16 +669,16 @@ private fun TvServerCard(
                 Box(
                     modifier = Modifier
                         .size(36.dp)
-                        .clip(CircleShape)
-                        .background(protocolBaseColor.copy(alpha = 0.12f))
-                        .border(1.dp, protocolBaseColor.copy(alpha = 0.35f), CircleShape)
                         .tvFocusable(
                             focusColor = protocolBaseColor,
                             shape = CircleShape,
                             cornerRadius = 18.dp,
                             focusedScale = 1.08f,
                             onClick = onInspectClick
-                        ),
+                        )
+                        .clip(CircleShape)
+                        .background(protocolBaseColor.copy(alpha = 0.12f))
+                        .border(1.dp, protocolBaseColor.copy(alpha = 0.35f), CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(Icons.Default.Settings, contentDescription = "Параметры", tint = protocolBaseColor, modifier = Modifier.size(18.dp))
@@ -909,9 +924,6 @@ private fun AddServerDialog(
                         Box(
                             modifier = Modifier
                                 .weight(1f)
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(if (active) accent.copy(alpha = 0.22f) else Color.Transparent)
-                                .then(if (active) Modifier.border(1.dp, accent, RoundedCornerShape(8.dp)) else Modifier)
                                 .tvFocusable(
                                     focusColor = accent,
                                     shape = RoundedCornerShape(8.dp),
@@ -919,6 +931,9 @@ private fun AddServerDialog(
                                     focusedScale = 1.02f,
                                     onClick = { selectedTab = idx }
                                 )
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(if (active) accent.copy(alpha = 0.22f) else Color.Transparent)
+                                .then(if (active) Modifier.border(1.dp, accent, RoundedCornerShape(8.dp)) else Modifier)
                                 .padding(vertical = 10.dp),
                             contentAlignment = Alignment.Center
                         ) {

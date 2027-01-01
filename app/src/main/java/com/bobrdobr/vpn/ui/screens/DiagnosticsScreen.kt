@@ -135,16 +135,16 @@ fun DiagnosticsScreen(
             Box(
                 modifier = Modifier
                     .size(44.dp)
-                    .clip(CircleShape)
-                    .background(BackgroundCard)
-                    .border(1.dp, CardBorder, CircleShape)
                     .tvFocusable(
                         focusColor = NeonCyan,
                         shape = CircleShape,
                         cornerRadius = 22.dp,
-                        focusedScale = 1.08f,
+                        focusedScale = 1.06f,
                         onClick = onBack
-                    ),
+                    )
+                    .clip(CircleShape)
+                    .background(BackgroundCard)
+                    .border(1.dp, CardBorder, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад", tint = NeonCyan)
@@ -172,7 +172,7 @@ fun DiagnosticsScreen(
             ) {
                 DiagnosticsCard {
                     Column(modifier = Modifier.padding(14.dp)) {
-                        ComponentSpecRow("Клиент", "BobrDobr VPN TV v${BuildConfig.VERSION_NAME} (сборка ${BuildConfig.VERSION_CODE})", NeonCyan)
+                        ComponentSpecRow("Клиент", "BobrDobr VPN v${BuildConfig.VERSION_NAME} (сборка ${BuildConfig.VERSION_CODE})", NeonCyan)
                         SpecDivider()
                         ComponentSpecRow("Платформа", "compileSdk/targetSdk 34 • minSdk 26", TextPrimary)
                         SpecDivider()
@@ -190,7 +190,6 @@ fun DiagnosticsScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(16.dp))
                             .tvFocusable(
                                 focusColor = NeonAmber,
                                 shape = RoundedCornerShape(16.dp),
@@ -198,6 +197,7 @@ fun DiagnosticsScreen(
                                 focusedScale = 1.015f,
                                 onClick = { DebugLogger.setDebugMode(!isDebugMode) }
                             )
+                            .clip(RoundedCornerShape(16.dp))
                             .padding(14.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
@@ -228,7 +228,6 @@ fun DiagnosticsScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(10.dp))
                                 .tvFocusable(
                                     focusColor = NeonPurple,
                                     shape = RoundedCornerShape(10.dp),
@@ -236,6 +235,7 @@ fun DiagnosticsScreen(
                                     focusedScale = 1.015f,
                                     onClick = { updateManager.setIncludePrereleases(!includePrereleases) }
                                 )
+                                .clip(RoundedCornerShape(10.dp))
                                 .padding(4.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween

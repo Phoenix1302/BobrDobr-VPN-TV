@@ -63,6 +63,7 @@ import com.bobrdobr.vpn.ui.screens.SettingsScreen
 import com.bobrdobr.vpn.ui.screens.SplitTunnelScreen
 import com.bobrdobr.vpn.ui.screens.SubscriptionScreen
 import com.bobrdobr.vpn.ui.theme.BackgroundCard
+import com.bobrdobr.vpn.ui.theme.BackgroundCardActive
 import com.bobrdobr.vpn.ui.theme.BackgroundMain
 import com.bobrdobr.vpn.ui.theme.BackgroundSurface
 import com.bobrdobr.vpn.ui.theme.CardBorder
@@ -331,27 +332,18 @@ private fun TvNavigationRail(
         verticalArrangement = Arrangement.SpaceBetween
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            // Brand Header
+            // Brand Header (exact mobile client style: beaver mascot with NO circle border + "БобрДобр VPN")
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 6.dp, vertical = 4.dp)
+                    .padding(horizontal = 4.dp, vertical = 6.dp)
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .clip(CircleShape)
-                        .background(BackgroundCard)
-                        .border(1.dp, NeonCyan.copy(alpha = 0.5f), CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.ic_beaver),
-                        contentDescription = "БобрДобр VPN TV",
-                        modifier = Modifier.size(28.dp)
-                    )
-                }
+                Image(
+                    painter = painterResource(id = R.drawable.ic_beaver),
+                    contentDescription = "БобрДобр VPN",
+                    modifier = Modifier.size(38.dp)
+                )
                 Spacer(modifier = Modifier.width(10.dp))
                 Column {
                     Text(
@@ -360,6 +352,7 @@ private fun TvNavigationRail(
                             fontWeight = FontWeight.Black,
                             fontSize = 17.sp,
                             color = Color(0xFFFFA000),
+                            lineHeight = 19.sp,
                             shadow = Shadow(
                                 color = Color(0xFFB45309),
                                 offset = Offset(0f, 2f),
@@ -369,11 +362,11 @@ private fun TvNavigationRail(
                         maxLines = 1
                     )
                     Text(
-                        text = "VPN TV",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
+                        text = "VPN",
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.ExtraBold,
                         color = NeonCyan,
-                        letterSpacing = 1.sp
+                        letterSpacing = 1.2.sp
                     )
                 }
             }
@@ -472,36 +465,46 @@ private fun TvNavItem(
     icon: @Composable (Color) -> Unit,
     onClick: () -> Unit
 ) {
-    val bgColor = if (selected) NeonCyan.copy(alpha = 0.16f) else Color.Transparent
-    val contentColor = if (selected) NeonCyan else TextSecondary
+    var isFocused by remember { mutableStateOf(false) }
+    val bgColor = when {
+        isFocused && selected -> NeonCyan.copy(alpha = 0.22f)
+        isFocused -> BackgroundCardActive
+        selected -> NeonCyan.copy(alpha = 0.14f)
+        else -> Color.Transparent
+    }
+    val contentColor = when {
+        isFocused -> TextPrimary
+        selected -> NeonCyan
+        else -> TextSecondary
+    }
+    val borderColor = when {
+        selected -> NeonCyan.copy(alpha = 0.55f)
+        else -> Color.Transparent
+    }
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(bgColor)
-            .then(
-                if (selected) Modifier.border(1.dp, NeonCyan.copy(alpha = 0.45f), RoundedCornerShape(12.dp))
-                else Modifier
-            )
             .tvFocusable(
                 focusColor = NeonCyan,
                 shape = RoundedCornerShape(12.dp),
                 cornerRadius = 12.dp,
-                focusedScale = 1.03f,
-                glowRadius = 8.dp,
-                glowAlpha = 0.35f,
+                focusedScale = 1.025f,
+                onFocusChange = { isFocused = it },
                 onClick = onClick
             )
+            .clip(RoundedCornerShape(12.dp))
+            .background(bgColor)
+            .border(1.dp, borderColor, RoundedCornerShape(12.dp))
             .padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        icon(contentColor)
+        icon(if (selected) NeonCyan else contentColor)
         Spacer(modifier = Modifier.width(12.dp))
         Text(
             text = label,
             fontSize = 14.5.sp,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            fontWeight = if (selected || isFocused) FontWeight.Bold else FontWeight.Medium,
             color = contentColor,
             maxLines = 1
         )

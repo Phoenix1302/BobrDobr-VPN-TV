@@ -104,13 +104,13 @@ fun SubscriptionScreen(
             .background(BackgroundMain)
             .verticalScroll(rememberScrollState())
     ) {
-        // Header
+        // Header (balanced weights so subtitle never collides with button)
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
                 Box(
                     modifier = Modifier
                         .size(46.dp)
@@ -126,21 +126,23 @@ fun SubscriptionScreen(
                     )
                 }
                 Spacer(modifier = Modifier.width(14.dp))
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "Подписка БобрДобр",
                         style = MaterialTheme.typography.titleLarge.copy(
                             fontWeight = FontWeight.Bold,
                             color = TextPrimary,
                             fontSize = 22.sp
-                        )
+                        ),
+                        maxLines = 1
                     )
                     Text(
-                        text = "Быстрая передача ссылки с телефона по QR или ручной ввод",
+                        text = "Передайте ссылку с телефона по QR или введите вручную",
                         style = MaterialTheme.typography.bodySmall.copy(
                             color = TextSecondary,
-                            fontSize = 13.5.sp
-                        )
+                            fontSize = 13.sp
+                        ),
+                        maxLines = 1
                     )
                 }
             }
@@ -149,11 +151,12 @@ fun SubscriptionScreen(
                 onClick = { showQrImportDialog = true },
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = NeonCyan, contentColor = BackgroundMain),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 18.dp, vertical = 0.dp),
                 modifier = Modifier.height(46.dp).tvButtonFocus(NeonCyan)
             ) {
                 Icon(Icons.Default.QrCode2, null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Передать по QR", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                Text("Передать по QR", fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1, softWrap = false)
             }
         }
 

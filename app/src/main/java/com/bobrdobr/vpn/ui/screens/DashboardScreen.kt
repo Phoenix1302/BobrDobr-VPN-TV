@@ -426,9 +426,6 @@ private fun QuickServerSwitchDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .alpha(if (isAllowed) 1f else 0.4f)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(if (isCurrent && isAllowed) BackgroundCardActive else BackgroundInput)
-                            .border(if (isCurrent && isAllowed) 1.5.dp else 0.5.dp, borderColor, RoundedCornerShape(12.dp))
                             .tvFocusable(
                                 enabled = isAllowed,
                                 focusColor = if (isConnected && isCurrent) NeonEmerald else NeonCyan,
@@ -437,6 +434,9 @@ private fun QuickServerSwitchDialog(
                                 focusedScale = 1.015f,
                                 onClick = { onSelectServer(server) }
                             )
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(if (isCurrent && isAllowed) BackgroundCardActive else BackgroundInput)
+                            .border(if (isCurrent && isAllowed) 1.5.dp else 0.5.dp, borderColor, RoundedCornerShape(12.dp))
                             .padding(horizontal = 14.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween
